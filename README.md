@@ -1,5 +1,7 @@
 # A transient switch obstructs the projected-pressure variational formula
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25226059.svg)](https://doi.org/10.5281/zenodo.25226059)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · Independent research preprint · 15 December 2026
 
 [Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Source question](TARGET.md) · [Proof checks](REVIEW.md) · [Formal scope](STATUS.md)
