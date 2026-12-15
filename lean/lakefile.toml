@@ -1,12 +1,25 @@
 name = "SingularPressure"
-version = "0.1.0"
 defaultTargets = ["SingularPressure"]
+
 leanOptions = { autoImplicit = false, warningAsError = true }
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4"
-rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "SPRows"
+
+[[lean_lib]]
+name = "SPProduct"
+
+[[lean_lib]]
+name = "SPMeasures"
+
+[[lean_lib]]
+name = "SPPressure"
 
 [[lean_lib]]
 name = "SingularPressure"
+

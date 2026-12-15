@@ -1,60 +1,10 @@
-# Adversarial review
+# Proof checks
 
-## Target fidelity
+This is an internal mathematical check, not external peer review.
 
-The source is the version-of-record Contextual Remark 3 following
-Theorem 1, and the disputed statement is the variational equality (2.5).
-The paper excludes this example because its generators are singular.
-The submitted answer is negative to extending the complete theorem
-with its original pressure and invariant-measure formula. It neither
-claims a mistake in the published theorem nor excludes a reformulated
-variational principle. Reference [62, Proposition 4] in the source is an
-ordinary equilibrium-state mixing example, distinct from a gap in (2.5).
-
-## Attempts to falsify the result
-
-1. **Left versus right projection.** Tested literal multiplication in the
-   printed order. For (BA) the second coordinate is (a^2); for (AB)
-   it is (ab). Reversing the order or moving (Q) is not implicit in
-   the proof or verifier.
-2. **Pressure from rare words.** The lower bound is the explicit single
-   word (AB^{n-1}), at every length, not an unjustified interchange of
-   limits. A separate coordinate-sum transfer recursion has eigenvalues
-   (a,b,2a), and its partition function lies between fixed multiples of
-   the Euclidean partition at (s=1). The branch at (b) is reachable
-   once from the initial row but not recurrent for any stationary measure
-   on symbol sequences that uses (A).
-3. **Nonergodic measures and essential suprema.** The disjoint last-(A)
-   argument does not use ergodicity and excludes *all* sequences with a
-   positive finite number of switches up to a null set for every
-   invariant measure individually. The counting/entropy bound is
-   measure-by-measure, so taking an essential supremum before the
-   supremum over measures does not recover the missing branch.
-4. **Rank and zero conventions.** Both generators have rank three, the
-   orthogonal projection has rank one, every projected product has rank
-   one, and every pressure contribution is strictly positive. The
-   formula fails on the whole interval (1/2<sle1), including an
-   interior point. It is not caused by (s=0), an endpoint convention,
-   or (log0).
-5. **Collapse in physical space.** The explicit affine example has full
-   affine hull and strong separation. The effect is also absent at
-   (Q=I): the ordinary pressure can be witnessed by the stationary
-   point mass at (B^infty). The (mathbb R^4) example does not assert
-   that dimension four is minimal.
-6. **Limit existence.** The word estimates give a true pressure limit.
-   The stationary side has a limit almost surely by finite-alphabet
-   Shannon–McMillan–Breiman and the row calculation. Moreover its
-   limsup is already too small, independently of that theorem.
-
-## Verification scope
-
-The unbounded proof is in PROOF.md. The exact verifier uses Fraction
-matrices, including the squared singular values through a rank-one Gram
-identity, exhaustive word checks through length ten, contraction and
-affine-hull checks. Exhaustion is not used to prove the infinite claim.
-Lean checks the literal projected-product identity, Euclidean word
-pressure at s = 1, and an almost-sure upper bound on the normalized
-log quotient for every stationary finite measure. That bound is
-log(3/16) < log(1/4), enough for the counterexample without sharpening
-the cylinder threshold. The paper proves the exact log(1/8) value and
-the full parameter range of the gap.
+- **Order of the product.** The observable row begins as $(1,0,1,0)$. Right multiplication by $A$ gives $(0,ax,az,0)$ and right multiplication by $B$ gives $(ax,by,az,0)$. In particular the second coordinates for $AB$ and $BA$ are $ab$ and $a^2$, respectively. The projection never moves to the right of the word product.
+- **Pressure lower and upper bounds.** For every length, the single word $AB^{n-1}$ contributes at rate $b^s$. Precisely $n$ words of length $n$ contain one $A$. All others have norm at most $a^n$. The surviving third entry gives a uniform lower bound of $a^n/\sqrt2$ on all word norms.
+- **Stationary side.** For an invariant probability, the events of having a last $A$ at time $k$ are disjoint with the same mass, hence have mass zero. This does not assume ergodicity. The small-cylinder bound and Borel–Cantelli give the upper bound on normalized information; Shannon–McMillan–Breiman supplies existence almost surely. The fair Bernoulli measure attains equality in the stationary expression. The same upper bound excludes equality even if one takes a limsup.
+- **No zero or endpoint artifact.** Every projected word has rank one and positive weight. The inequality is strict on $1/2<s\le1$ and thus includes interior parameters. With no projection, the stationary point mass on $B^\infty$ attains the ordinary pressure at $s=1$.
+- **Geometric realization.** The first-level third-coordinate intervals are disjoint. The specific points in the attractor exhibit a full affine hull. Neither the example nor the verification asserts minimal dimension.
+- **Boundary of formalization.** The kernel-checked $s=1$ argument suffices for the strict inequality once the projected norm is identified. It uses the weaker stationary upper bound $\log(3/16)$; the exact stationary value and the full parameter interval are in the manuscript.

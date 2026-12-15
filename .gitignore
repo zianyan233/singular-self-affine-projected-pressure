@@ -1,9 +1,13 @@
-.codex-tasks/
 .lake/
+*.olean
+*.olean.*
+*.ir
+*.ir.sig
+*.ilean
 __pycache__/
-.DS_Store
-lean/build.log.raw
+*.pyc
 paper/*.aux
 paper/*.log
 paper/*.out
 paper/*.synctex.gz
+.DS_Store

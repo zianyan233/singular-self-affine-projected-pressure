@@ -1,12 +1,29 @@
 cff-version: 1.2.0
-message: "If you use this proof or verification artifact, please cite it."
-title: "A transient switch obstructs the projected-pressure variational formula"
+message: "Please cite the accompanying preprint for the mathematical result."
 type: software
-authors:
-  - name: "Lane 36 research note"
+title: "A transient switch obstructs the projected-pressure variational formula"
 version: "1.0.0"
 date-released: 2026-12-15
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
 license: MIT
+repository-code: "https://github.com/zianyan233/singular-self-affine-projected-pressure"
+keywords:
+  - projected pressure
+  - self-affine fractals
+  - variational principles
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "A transient switch obstructs the projected-pressure variational formula"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  notes: "Independent research preprint, 15 December 2026."
 references:
   - type: article
     title: "Projections of self-affine fractals"
@@ -17,4 +34,4 @@ references:
         given-names: Cagri
     journal: "Inventiones mathematicae"
     year: 2026
-    doi: 10.1007/s00222-026-01439-z
+    doi: "10.1007/s00222-026-01439-z"
