@@ -1,0 +1,9 @@
+.codex-tasks/
+.lake/
+__pycache__/
+.DS_Store
+lean/build.log.raw
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.synctex.gz

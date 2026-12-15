@@ -1,0 +1,17 @@
+$ python3 verification/verify.py
+rank(Q)=1; rank(A)=rank(B)=3; norms a,b<1/2
+explicit affine example has full affine hull and separated first-level pieces
+n= 0 words=   1 one-switch= 0 exact L1 partition=2
+n= 1 words=   2 one-switch= 1 exact L1 partition=1/4
+n= 2 words=   4 one-switch= 2 exact L1 partition=5/128
+n= 3 words=   8 one-switch= 3 exact L1 partition=15/2048
+n= 4 words=  16 one-switch= 4 exact L1 partition=51/32768
+n= 5 words=  32 one-switch= 5 exact L1 partition=187/524288
+n= 6 words=  64 one-switch= 6 exact L1 partition=715/8388608
+n= 7 words= 128 one-switch= 7 exact L1 partition=2795/134217728
+n= 8 words= 256 one-switch= 8 exact L1 partition=11051/2147483648
+n= 9 words= 512 one-switch= 9 exact L1 partition=43947/34359738368
+n=10 words=1024 one-switch=10 exact L1 partition=175275/549755813888
+PASS: 2047 literal products; rate ratio b/(2a)=2
+PASS: 128-letter transient, recurring-switch, and no-switch controls
+exit=0

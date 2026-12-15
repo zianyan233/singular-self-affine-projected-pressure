@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this proof or verification artifact, please cite it."
+title: "A transient switch obstructs the projected-pressure variational formula"
+type: software
+authors:
+  - name: "Lane 36 research note"
+version: "1.0.0"
+date-released: 2026-12-15
+license: MIT
+references:
+  - type: article
+    title: "Projections of self-affine fractals"
+    authors:
+      - family-names: Morris
+        given-names: Ian D.
+      - family-names: Sert
+        given-names: Cagri
+    journal: "Inventiones mathematicae"
+    year: 2026
+    doi: 10.1007/s00222-026-01439-z

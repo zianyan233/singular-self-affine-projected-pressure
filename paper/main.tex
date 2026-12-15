@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A transient switch obstructs the\protect\\ projected-pressure variational formula}
+\author{Lane 36 research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Morris and Sert ask about extending their projected-pressure theorem to
+non-invertible affine systems. The variational equality cannot be retained:
+we construct two rank-three strict contractions of $\mathbb R^4$ and a
+rank-one orthogonal projection for which the projected pressure is $-\log4$
+but the stationary variational expression is $-\log8$. All projected word
+weights are positive, and the gap also holds at interior values of the
+singular-value parameter.
+\end{abstract}
+
+\section{Setup and result}
+In their Contextual Remark~3 following Theorem~1, Morris and Sert
+\cite{MS} raise extending the theorem to singular affine systems.
+For a word $w$ let $M_w=M_{w_1}\cdots M_{w_n}$, with the projection
+acting on the left. For rank-one $Q$ and $0<s\le1$, write
+$\psi_s(w)=\varphi^s(QM_w)=\lVert QM_w\rVert^s$,
+$Z_n(s)=\sum_{|w|=n}\psi_s(w)$, and
+\[
+ V_Q(s)=\sup_{\mu\,\text{shift invariant}}
+   \operatorname*{ess\,sup}_{x\ (\mu)}
+   \lim_{n\to\infty}\frac1n\log\frac{\psi_s(x|_n)}{\mu([x|_n])}.
+\]
+Here $[x|_n]$ is the length-$n$ cylinder and all measures in the
+supremum are probabilities on the one-sided full shift. Equation (2.5)
+in \cite{MS} states $P_Q(s)=V_Q(s)$ for invertible generators, with
+$P_Q(s)=\lim_n n^{-1}\log Z_n(s)$.
+
+\begin{theorem}
+Set $a=1/16$, $b=1/4$, $u=e_1+e_3$ and
+\[
+ A=a(E_{12}+E_{33}+E_{44}),\qquad
+ B=aE_{11}+bE_{22}+aE_{33},\qquad Q=uu^{\mathsf T}/2 .
+\]
+Both generators have rank three and Euclidean operator norm below $1/2$;
+$Q$ is an orthogonal projection of rank one. For each $0<s\le1$,
+\[
+ P_Q(s)=\max\{\log2+s\log a,\,s\log b\},\qquad
+ V_Q(s)=\log2+s\log a .
+\]
+In particular $P_Q(s)>V_Q(s)$ for $1/2<s\le1$.
+\end{theorem}
+
+\begin{proof}
+Here $E_{ij}=e_i e_j^{\mathsf T}$. The ranks and contraction bounds follow
+directly from the action of each matrix on the coordinate vectors.
+Write $v_w=u^{\mathsf T}M_w$. The rank-one operator $QM_w=uv_w/2$ has norm
+$\lVert v_w\rVert_2/\sqrt2$: Cauchy--Schwarz gives the upper bound,
+with equality on the unit vector along the transpose of $v_w$.
+Right multiplication by $A$ sends the observable row
+$(x,y,z,0)$ to $(0,ax,az,0)$, and $B$ sends it to $(ax,by,az,0)$.
+Thus for $|w|=n$,
+\[
+ v_w=
+ \begin{cases}
+ (a^n,0,a^n,0),&w=B^n,\\
+ (0,a^{j+1}b^{n-j-1},a^n,0),& w=B^j A B^{n-j-1},\\
+ (0,0,a^n,0),& w\text{ contains at least two occurrences of }A.
+ \end{cases}
+\]
+The $z$ coordinate survives every word. The $y$ coordinate can attain
+the larger exponential rate $b$ only after one switch and before a second.
+
+\paragraph{Pressure.}
+Every word has weight at least $(a^n/\sqrt2)^s$.
+For $w=AB^{n-1}$, we also have $\psi_s(w)\ge(a/(b\sqrt2))^s b^{sn}$.
+There are $n$ words with exactly one $A$, each of norm at most $b^n$;
+all other words have norm at most $a^n$. Therefore
+\[
+ \max\{2^{-s/2}(2a^s)^n,(a/(b\sqrt2))^s(b^s)^n\}
+ \le Z_n(s)\le (2a^s)^n+n(b^s)^n .
+\]
+Taking logarithms and dividing by $n$ proves the pressure formula.
+
+\paragraph{Invariant measures.}
+Let $L$ be the event that the initial letter is $A$ and there is no later
+$A$. The inverse images $\sigma^{-k}L$ are disjoint and have equal
+$\mu$-mass for any invariant probability $\mu$, so their union has
+measure zero. Apart from that union, a sequence either has no $A$ or
+eventually has at least two. Thus
+$n^{-1}\log\psi_s(x|_n)\to s\log a$ almost surely.
+For each $c>2$ the length-$n$ cylinders of mass below $c^{-n}$ have
+combined mass at most $(2/c)^n$. Borel--Cantelli and a countable
+sequence $c\downarrow2$ imply
+$\limsup_n -n^{-1}\log\mu([x|_n])\le\log2$ almost surely.
+The finite-alphabet Shannon--McMillan--Breiman theorem ensures existence
+of this limit. The bound just proved would work even with a limsup
+in the variational expression. The fair Bernoulli measure assigns every
+length-$n$ cylinder mass $2^{-n}$ and attains the bound.
+This gives the claimed $V_Q(s)$ and the gap.
+\end{proof}
+
+\paragraph{An affine realization.}
+Take $T_A(v)=Av+t$, $T_B(v)=Bv$ with $t=(0,1,1,1)^{\mathsf T}$.
+The attractor's third coordinate lies in $[0,1/(1-a)]$. The first-level
+third-coordinate intervals for $T_B$ and $T_A$ are separated since
+$a/(1-a)<1$. The points $0,t,Bt,B^2t,T_A(t)$ belong to the attractor.
+The middle three vectors span the last three coordinate directions,
+since $a\ne b$ and $Bt,B^2t$ are independent in the second and third
+coordinates. Also $T_A(t)-t=At$ has first coordinate $a\ne0$.
+The example therefore has strong separation and full affine hull.
+
+\paragraph{Scope.}
+This counterexample rules out retaining the original variational formula
+in a general extension; it does not rule out reformulations with
+different states or measures. The distinction is genuinely projected:
+without $Q$, the ordinary pressure at $s=1$ is still $\log b$ (all but
+at most $n+1$ word norms are at most $a^n$), and the invariant point mass
+on $B^\infty$ then attains it. In the projected example that point mass
+sees only rate $a$.
+
+\begin{thebibliography}{9}
+\bibitem{MS}
+I.~D. Morris and C.~Sert, \emph{Projections of self-affine fractals},
+Inventiones mathematicae, published online 21 July 2026.
+\href{https://doi.org/10.1007/s00222-026-01439-z}{doi:10.1007/s00222-026-01439-z}.
+\end{thebibliography}
+\end{document}
